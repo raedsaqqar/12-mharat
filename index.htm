@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلة إتقان مهارات الدراسات الاجتماعية — رائد السقار</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+:root{--primary:#1a3a5c;--secondary:#2ecc71;--accent:#f39c12;--light:#eef3f8;--gold:#f1c40f;--danger:#e74c3c;--teach:#8e44ad}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',sans-serif;background:linear-gradient(135deg,#1a3a5c,#2c5f8a,#1a3a5c);min-height:100vh;color:#2c3e50}
+.brand-bar{position:fixed;top:0;right:0;left:0;z-index:1000;background:rgba(26,58,92,.96);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-size:.8em;font-weight:700;border-bottom:2px solid var(--gold)}
+.brand-bar .r{display:flex;align-items:center;gap:8px}.brand-bar .l{color:var(--gold)}
+.screen{display:none;min-height:100vh;padding:58px 14px 28px;animation:f .5s}
+.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes f{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.card{background:#fff;border-radius:20px;padding:28px;max-width:840px;width:100%;box-shadow:0 18px 55px rgba(0,0,0,.3);margin:10px auto}
+.welcome{text-align:center;background:linear-gradient(135deg,#fff,#eef6ff);border:3px solid var(--gold)}
+.flag{font-size:52px}.wt{font-size:1.9em;color:var(--primary);font-weight:900;line-height:1.3;margin:6px 0}
+.ws{font-size:1.05em;color:#666;margin-bottom:14px}
+.tbox{background:var(--primary);color:#fff;border-radius:14px;padding:13px;margin:14px 0;font-weight:700}
+.tbox .role{color:var(--gold);font-size:.82em;display:block;margin-top:4px}
+.btn{padding:13px 34px;border:none;border-radius:50px;font-size:1.03em;font-family:'Tajawal',sans-serif;font-weight:700;cursor:pointer;transition:.3s;margin:6px}
+.bp{background:linear-gradient(135deg,var(--primary),#2c5f8a);color:#fff;box-shadow:0 5px 16px rgba(26,58,92,.4)}
+.bs{background:linear-gradient(135deg,var(--secondary),#27ae60);color:#fff}
+.bg{background:linear-gradient(135deg,var(--gold),var(--accent));color:var(--primary)}
+.btn:hover{transform:translateY(-3px)}
+.sh{display:flex;justify-content:space-between;align-items:center;background:var(--primary);color:#fff;padding:10px 20px;border-radius:12px;margin-bottom:14px;max-width:840px;width:100%}
+.badge{background:var(--gold);color:var(--primary);padding:5px 13px;border-radius:20px;font-weight:700}
+.mh{background:linear-gradient(135deg,var(--primary),#2c5f8a);color:#fff;padding:16px;border-radius:15px 15px 0 0;text-align:center;margin:-28px -28px 20px}
+.mn{font-size:.82em;opacity:.85}.mt{font-size:1.35em;font-weight:800}
+.tc{background:linear-gradient(135deg,#f6effb,#fff);border:2px solid var(--teach);border-radius:14px;padding:16px;margin:12px 0}
+.tc h3{color:var(--teach);margin-bottom:9px;font-size:1.1em}
+.tc .rule{background:#fff;border-right:4px solid var(--teach);border-radius:8px;padding:9px 13px;margin:7px 0;font-size:.95em;line-height:1.7}
+.tc .ex{background:#fffbf0;border-right:4px solid var(--accent);border-radius:8px;padding:7px 13px;margin:5px 0;font-size:.88em}
+.tip{background:#fff3cd;border-radius:10px;padding:11px;margin:11px 0;font-size:.9em;border-right:4px solid var(--accent)}
+.read{background:#f0f8f4;border-right:5px solid var(--secondary);padding:15px;border-radius:10px;margin:14px 0;font-size:1em;line-height:1.85}
+.qt{font-size:1.08em;font-weight:700;color:var(--primary);margin:16px 0 11px;padding:13px;background:var(--light);border-radius:10px}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:11px 0}
+.ob{padding:13px 15px;border:2px solid #ddd;border-radius:12px;background:#fff;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:.96em;text-align:right;transition:.25s;display:flex;align-items:center;gap:9px}
+.ob:hover:not(:disabled){border-color:var(--primary);background:var(--light)}
+.ob.ok{background:#d4edda;border-color:var(--secondary);color:#155724}
+.ob.no{background:#f8d7da;border-color:var(--danger);color:#721c24}
+.ob:disabled{cursor:not-allowed}
+.ol{width:29px;height:29px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82em;flex-shrink:0}
+.rb{display:none;padding:15px;border-radius:12px;margin:11px 0;animation:f .4s}
+.rb.cok{background:linear-gradient(135deg,#d4edda,#c3e6cb);border:2px solid var(--secondary)}
+.rb.cno{background:linear-gradient(135deg,#f8d7da,#f5c6cb);border:2px solid var(--danger)}
+.rt{font-size:1.08em;font-weight:800;margin-bottom:7px}.re{font-size:.92em;line-height:1.7}
+.tbl{width:100%;border-collapse:collapse;margin:13px 0;font-size:.9em}
+.tbl th{background:var(--primary);color:#fff;padding:9px;text-align:center}
+.tbl td{padding:8px;border-bottom:1px solid #ddd;text-align:center}.tbl tr:nth-child(even){background:var(--light)}
+.pb{width:100%;height:9px;background:#e0e0e0;border-radius:10px;margin:11px 0;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:.5s}
+.dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:11px 0;max-width:840px;width:100%}
+.dot{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.72em;font-weight:700}
+.dot.done{background:var(--secondary);border-color:var(--secondary)}.dot.cur{background:var(--gold);border-color:var(--gold);color:var(--primary)}
+.compass{width:210px;height:210px;margin:12px auto;position:relative;background:#f0f8f4;border-radius:14px;border:2px solid var(--secondary)}
+.compass .cc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--gold);color:var(--primary);padding:4px 7px;border-radius:6px;font-size:.65em;font-weight:700;text-align:center}
+.compass span{position:absolute;font-weight:800;color:var(--danger);font-size:.9em}
+.compass .n{top:5px;left:50%;transform:translateX(-50%)}.compass .s{bottom:5px;left:50%;transform:translateX(-50%)}
+.compass .e{top:50%;right:7px;transform:translateY(-50%)}.compass .w{top:50%;left:7px;transform:translateY(-50%)}
+.compass .ne{top:26px;right:26px;font-size:.62em;color:#666}.compass .nw{top:26px;left:26px;font-size:.62em;color:#666}
+.compass .se{bottom:26px;right:26px;font-size:.62em;color:#666}.compass .sw{bottom:26px;left:26px;font-size:.62em;color:#666}
+.fin{text-align:center;background:linear-gradient(135deg,#fff,#eef6ff);border:3px solid var(--gold)}
+.fc{width:165px;height:165px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px auto;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.fn{font-size:2.7em;font-weight:900;color:#fff}.fl{font-size:.82em;color:rgba(255,255,255,.9)}
+.warn{list-style:none;padding:0;text-align:right}
+.warn li{padding:9px 13px;margin:6px 0;background:#fff3cd;border-right:4px solid var(--accent);border-radius:8px;font-size:.9em}.warn li::before{content:'⚠️ '}
+.msg{background:linear-gradient(135deg,var(--primary),#2c5f8a);color:#fff;text-align:center;border:3px solid var(--gold)}
+.msg h2{font-size:1.6em;margin-bottom:11px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:18px 0}
+.tbx{background:rgba(255,255,255,.15);border-radius:12px;padding:13px;border:1px solid rgba(255,255,255,.3)}
+.tbx .ic{font-size:1.7em;margin-bottom:5px}
+.sig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.3);font-size:.88em;color:var(--gold)}
+.foot{text-align:center;color:rgba(255,255,255,.7);font-size:.76em;padding:9px}
+.tlist{display:grid;grid-template-columns:1fr;gap:7px;margin:12px 0}
+.tlist div{background:var(--light);padding:9px 13px;border-radius:10px;font-size:.92em}
+@media(max-width:600px){.og{grid-template-columns:1fr}.tg{grid-template-columns:1fr}.wt{font-size:1.45em}.card{padding:18px}.mh{margin:-18px -18px 16px}.brand-bar{font-size:.68em;padding:6px 9px}}
+</style>
+</head>
+<body>
+<div class="brand-bar"><div class="r"><span class="flag" style="font-size:1.2em">🇦🇪</span><span>الأستاذ رائد السقار</span></div><div class="l">مدرسة محمد بن راشد — الحلقة الثالثة — دبي</div></div>
+
+<!-- ترحيب -->
+<div class="screen active" id="s-w">
+<div class="card welcome">
+<div class="flag">🇦🇪</div>
+<div class="wt">رحلة إتقان مهارات<br>الدراسات الاجتماعية</div>
+<div class="ws">الصف الثاني عشر — الفصل الدراسي الثالث 2025–2026</div>
+<div class="tbox">إعداد وتقديم: الأستاذ رائد السقار<span class="role">مدرسة محمد بن راشد — الحلقة الثالثة — دبي</span></div>
+<div class="tip" style="text-align:right">🎯 <b>فكرة الرحلة:</b> في كل محطة تتعلّم المهارة بشرح مبسّط أولاً، ثم تطبّقها بأسئلة مع تصحيح فوري. بنهاية الرحلة تكون قد أتقنت <b>جميع المهارات وأنواع العبارات والمفاهيم والقيم</b> الواردة في الملفين.</div>
+<button class="btn bp" onclick="show('s-map')">🚀 ابدأ الرحلة</button>
+</div>
+<div class="foot">© جميع الحقوق محفوظة — الأستاذ رائد السقار</div>
+</div>
+
+<!-- الخريطة -->
+<div class="screen" id="s-map">
+<div class="card">
+<div class="mh"><div class="mt">🗺️ محطات الرحلة (15 محطة)</div></div>
+<div class="tlist" id="maplist"></div>
+<div style="text-align:center;margin-top:16px"><button class="btn bp" onclick="start(0)">🏁 المحطة الأولى</button></div>
+</div>
+</div>
+
+<!-- المحطات -->
+<div class="screen" id="s-m">
+<div class="sh"><span id="ml">المحطة</span><span class="badge">النقاط: <span id="sc">0</span></span></div>
+<div class="dots" id="dots"></div>
+<div class="card" id="mc"></div>
+<div class="foot">الأستاذ رائد السقار — مدرسة محمد بن راشد — الحلقة الثالثة — دبي</div>
+</div>
+
+<!-- النتيجة -->
+<div class="screen" id="s-f">
+<div class="card fin">
+<div style="font-size:2.5em">🎉</div>
+<h2 style="color:var(--primary);font-size:1.55em;margin:7px 0">أتممت رحلة الإتقان!</h2>
+<div class="fc" id="fcir"><div class="fn" id="fnum">0</div><div class="fl" id="fmax"></div></div>
+<div id="fmsg" style="font-size:1.12em;font-weight:700;margin:7px 0"></div>
+<div style="background:var(--light);border-radius:12px;padding:16px;margin:16px 0;text-align:right">
+<h3 style="color:var(--primary);margin-bottom:9px">⚠️ احذر في الاختبار من:</h3>
+<ul class="warn">
+<li>الخلط بين الفكرة الرئيسة (الشاملة) والأفكار الفرعية (الجزئية)</li>
+<li>الخلط بين الحقيقة (رقم/اسم) والرأي (أفضل/أجمل) والتعميم (سبب ونتيجة) والتوقع (المستقبل)</li>
+<li>الخلط بين المفهوم (شرح) والمصطلح (كلمة لها تعريف)</li>
+<li>تجاهل عنوان ومفتاح الجدول أو الخريطة أو الرسم</li>
+<li>الخطأ في الجهات: الشمال أعلى، الجنوب أسفل، الشرق يمين، الغرب يسار</li>
+<li>الخلط بين خط الاستواء (عرض) وخط جرينتش (طول)</li>
+<li>الخلط بين الترتيب التصاعدي (الأصغر→الأكبر) والتنازلي (الأكبر→الأصغر)</li>
+</ul></div>
+<button class="btn bg" onclick="show('s-msg')">💌 الرسالة الختامية</button>
+</div>
+</div>
+
+<!-- الرسالة -->
+<div class="screen" id="s-msg">
+<div class="card msg">
+<div style="font-size:2.5em">🌟</div>
+<h2>رسالتي إليكم يا أبطال</h2>
+<p style="margin:13px 0;line-height:1.8">أنتم الآن تملكون أدوات النجاح كاملة: تحليل النصوص، قراءة الخرائط والجداول، التمييز بين الحقيقة والرأي والتعميم، الزمن الجيولوجي، والأدلة. الاختبار يقيس <b>المهارة لا الحفظ</b>، وقد تدرّبتم عليها اليوم.</p>
+<div class="tg">
+<div class="tbx"><div class="ic">📖</div>اقرأ السؤال والنص بتأنٍّ</div>
+<div class="tbx"><div class="ic">✂️</div>استبعد الإجابات الخاطئة أولاً</div>
+<div class="tbx"><div class="ic">🎯</div>اختر الأدق والأشمل</div>
+<div class="tbx"><div class="ic">😴</div>نم جيدًا واحضر مبكرًا</div></div>
+<p style="font-size:1.18em;font-weight:700">"المثابرون يصلون للقمة، والمبدعون يصنعون قممًا جديدة"</p>
+<div class="sig">مع تمنياتي لكم بالتوفيق والتميّز<br>الأستاذ رائد السقار — مدرسة محمد بن راشد — الحلقة الثالثة — دبي 🇦🇪</div>
+<div style="margin-top:15px"><button class="btn bg" onclick="show('s-w')">🔄 إعادة الرحلة</button></div>
+</div>
+</div>
+
+<script>
+const M=[
+{title:"أنواع العبارات الأربعة",icon:"🧩",teach:`<div class="tc"><h3>🧠 تعلّم: ميّز بين أنواع العبارات</h3>
+<div class="rule"><b>الحقيقة:</b> جملة فيها <b>اسم/رقم/تاريخ/نسبة</b> ويُتفق على صحتها. مثل: قامت الإمارات عام 1971م.</div>
+<div class="rule"><b>الرأي:</b> وجهة نظر شخصية قد نتفق أو نختلف معها، فيها <b>أفضل/أجمل/أمتع</b>. مثل: أجمل مدينة باريس.</div>
+<div class="rule"><b>التعميم:</b> جملة فيها <b>سبب ونتيجة</b>، فيها <b>يؤدي/كلما/نتيجة لـ</b>. مثل: يؤدي الاتحاد إلى القوة.</div>
+<div class="rule"><b>التوقع:</b> حديث عن <b>المستقبل</b> أو حدث ماضٍ غير مؤكد. مثل: يُتوقع أن يزداد التلوث عام 2050.</div>
+<div class="tip">💡 رقم=حقيقة | أفضل=رأي | سبب ونتيجة=تعميم | المستقبل=توقع.</div></div>`,
+q:[
+{q:'«مساحة الإمارات 83600 كلم مربع» تُعدّ:',o:["تعميمًا","حقيقة","رأيًا","توقعًا"],c:1,e:"لاحتوائها رقمًا يُتفق على صحته = حقيقة.",w:["التعميم سبب ونتيجة","","الرأي وجهة نظر","التوقع عن المستقبل"]},
+{q:'«كلما ابتعدنا عن خط الاستواء انخفضت الحرارة» هي:',o:["حقيقة","رأي","تعميم","توقع"],c:2,e:"تربط سببًا (الابتعاد) بنتيجة (انخفاض الحرارة) = تعميم.",w:["الحقيقة فيها رقم/اسم","الرأي وجهة نظر","","التوقع عن المستقبل"]},
+{q:'«أجمل بحيرة في العالم بحيرة نيس» هي:',o:["حقيقة","رأي","تعميم","توقع"],c:1,e:"«أجمل» تقييم شخصي قد لا يتفق عليه الجميع = رأي.",w:["لا رقم للتحقق","","لا سبب ونتيجة","لا تتحدث عن المستقبل"]},
+{q:'«يُتوقع أن تزداد نسبة التلوث إلى الضعف عام 2050» هي:',o:["حقيقة","تعميم","توقع","رأي"],c:2,e:"حدث مستقبلي غير مؤكد = توقع.",w:["لم يقع بعد","لا سبب عام","","ليست تقييمًا"]}
+]},
+
+{title:"الحقائق وأنواعها",icon:"✅",teach:`<div class="tc"><h3>🧠 تعلّم: الحقيقة وأنواعها</h3>
+<div class="rule">الحقيقة: نتائج ثابتة يُتحقق منها بالحس أو المنطق أو البرهان، ويُتفق على صحتها.</div>
+<div class="rule"><b>أنواعها:</b> تاريخية — جغرافية — اقتصادية — وطنية.</div>
+<div class="ex">تاريخية: قام اتحاد الإمارات عام 1971م.</div>
+<div class="ex">جغرافية: يحدّ الإمارات الخليج العربي من الغرب.</div>
+<div class="ex">اقتصادية: تطورت الأنشطة الاقتصادية بعد قيام الاتحاد.</div></div>`,
+q:[
+{q:'«مؤسس دولة الإمارات هو الشيخ زايد بن سلطان آل نهيان» حقيقة من نوع:',o:["جغرافية","تاريخية","اقتصادية","رأي"],c:1,e:"مرتبطة بشخصية وتاريخ = حقيقة تاريخية.",w:["الجغرافية عن المواقع","","الاقتصادية عن الأنشطة","ليست رأيًا"]},
+{q:'«يحدّ الإمارة من الغرب المملكة العربية السعودية» حقيقة من نوع:',o:["تاريخية","جغرافية","وطنية","توقع"],c:1,e:"تتعلق بالموقع والحدود = حقيقة جغرافية.",w:["التاريخية عن الأحداث","","الوطنية عن الانتماء","التوقع عن المستقبل"]}
+]},
+
+{title:"المفهوم والمصطلح",icon:"💡",teach:`<div class="tc"><h3>🧠 تعلّم</h3>
+<div class="rule"><b>المصطلح:</b> كلمة أو كلمتان لهما تعريف. مثل: التنمية المستدامة، الطاقة المتجددة، الهوية الوطنية.</div>
+<div class="rule"><b>المفهوم:</b> جملة تشرح/تعرّف المصطلح وتوضّح معناه.</div>
+<div class="rule"><b>أنواع المفاهيم:</b> مفاهيم الوقت (الليل/النهار) — المكان (الجبل/شبه الجزيرة) — محددة (غابة/جزيرة) — مادية (التعاون/الحرية) — جديدة (الطاقة الشمسية).</div></div>`,
+q:[
+{q:'«الطاقة المتجددة» و«الانتماء» تُعدّ من:',o:["الحقائق","المصطلحات","الآراء","التوقعات"],c:1,e:"كلمات لها تعريف محدد = مصطلحات.",w:["لا رقم فيها","","ليست تقييمًا","لا تتحدث عن المستقبل"]},
+{q:'«الجبل» و«شبه الجزيرة» تُصنّف ضمن مفاهيم:',o:["الوقت","المكان","الجديدة","المادية"],c:1,e:"تدل على أماكن = مفاهيم المكان.",w:["الوقت كالليل والنهار","","الجديدة كالطاقة الشمسية","المادية كالتعاون"]}
+]},
+
+{title:"القيم بأنواعها",icon:"🕊️",teach:`<div class="tc"><h3>🧠 تعلّم: القيم</h3>
+<div class="rule">القيمة: كلمة واحدة تعبّر عن سلوك أو فعل إيجابي.</div>
+<div class="rule"><b>القيم الوطنية:</b> حب الوطن، الانتماء، الإخلاص.</div>
+<div class="rule"><b>القيم الأخلاقية/الدينية:</b> الصدق، التسامح، الاحترام، الأمانة.</div>
+<div class="rule"><b>القيم السياسية:</b> الوحدة والاتحاد. <b>الاقتصادية:</b> عدم الغش.</div>
+<div class="tip">💡 لتحديد القيمة: ما السلوك الإيجابي في النص؟ سمّه بكلمة واحدة.</div></div>`,
+q:[
+{q:'«العمل المشترك بين الحكومة والقطاع الخاص» يدل على قيمة:',o:["التسامح","التعاون","الكرم","الشجاعة"],c:1,e:"العمل المشترك بين طرفين = قيمة التعاون.",w:["التسامح قبول الاختلاف","","الكرم العطاء","الشجاعة الإقدام"]},
+{q:'«حب الوطن والإخلاص له والدفاع عنه» قيم:',o:["اقتصادية","وطنية","مفاهيم","حقائق"],c:1,e:"محبة الوطن والإخلاص = قيم وطنية.",w:["الاقتصادية كعدم الغش","","المفهوم تعريف","الحقيقة فيها رقم"]}
+]},
+
+{title:"تحليل النصوص",icon:"📖",teach:`<div class="tc"><h3>🧠 تعلّم: خطوات تحليل النص</h3>
+<div class="rule">1) اقرأ النص جيدًا 2) افهم موضوعه 3) اربط بين المعلومات 4) رتّب الأفكار 5) اهتم بالبيانات الرقمية.</div>
+<div class="rule"><b>الفكرة الرئيسة:</b> الفكرة الشاملة التي تجمع كل التفاصيل (وتصلح عنوانًا للنص).</div>
+<div class="rule"><b>الأفكار الفرعية:</b> تفاصيل وأمثلة تدعم الفكرة الرئيسة.</div>
+<div class="tip">💡 الفخ: اختيار مثال جزئي ظنًّا أنه الفكرة الرئيسة. اختر الأشمل دائمًا.</div></div>`,
+read:`للغوص تاريخ عريق اشتهرت به منطقة الخليج العربي منذ القِدم، حيث عمل سكانها بحرفة الغوص على اللؤلؤ وما ترتّب عليها من تجارة، إلا أن هذه المهنة تراجعت كثيرًا بسبب ظهور اللؤلؤ الصناعي واكتشاف النفط.`,
+q:[
+{q:'الفكرة الرئيسة للنص (العنوان المناسب) هي:',o:["مهنة الغوص على اللؤلؤ","تراجع مهنة وتجارة الغوص","ظهور النفط","تجارة الخليج"],c:1,e:"النص كله يدور حول «التراجع»، وباقي التفاصيل أسباب داعمة.",w:["تفصيل جزئي","","سبب فقط","تفصيل داعم"]},
+{q:'«ظهور اللؤلؤ الصناعي واكتشاف النفط» تمثّل:',o:["الفكرة الرئيسة","أفكارًا فرعية (أسباب)","رأيًا","عنوانًا"],c:1,e:"تفاصيل/أسباب فرعية تدعم الفكرة الرئيسة.",w:["الرئيسة هي التراجع","","ليست رأيًا","العنوان يلخّص الكل"]}
+]},
+
+{title:"قراءة الجداول",icon:"📊",teach:`<div class="tc"><h3>🧠 تعلّم: خطوات قراءة الجدول</h3>
+<div class="rule">1) اقرأ العنوان 2) اقرأ المصدر 3) اقرأ الأعمدة ودلالاتها 4) انتبه وحدة القياس 5) قارن واستنتج.</div>
+<div class="tip">💡 ميّز بين القيمة العددية (9.6 مليون) والنسبة المئوية (%89).</div></div>`,
+table:{h:["الدولة","عدد السكان (مليون)","نسبة الوافدين %"],r:[["السعودية","31.7","33%"],["الكويت","4.3","69%"],["قطر","2.6","89%"],["الإمارات","9.6","89%"]]},
+q:[
+{q:'أعلى دولة في نسبة الوافدين حسب الجدول:',o:["السعودية","الكويت","قطر والإمارات (89%)","لا يمكن تحديدها"],c:2,e:"بقراءة عمود النسبة: قطر والإمارات الأعلى (89%).",w:["33% فقط","69%","","البيانات واضحة"]},
+{q:'الفرق في عدد السكان بين السعودية والكويت (مليون):',o:["27.4","31.7","4.3","35.0"],c:0,e:"31.7 − 4.3 = 27.4 مليون بالطرح المباشر.",w:["","رقم السعودية فقط","رقم الكويت فقط","حساب خاطئ"]}
+]},
+
+{title:"الرسوم البيانية والأنفوجرافيك",icon:"📈",teach:`<div class="tc"><h3>🧠 تعلّم: قراءة الرسم/الأنفوجرافيك</h3>
+<div class="rule">1) اقرأ العنوان (بخط بارز وسط الصفحة) 2) اقرأ المصدر (أسفل الشكل) 3) اقرأ الأرقام ودلالاتها 4) اقرأ أهم المعلومات.</div>
+<div class="ex">مثال: أنفوجرافيك «الاحتباس الحراري» يبيّن ارتفاع تركيز ثاني أكسيد الكربون من 405.5 (2017) إلى 407.8 (2018).</div></div>`,
+q:[
+{q:'في أنفوجرافيك الاحتباس الحراري ارتفع التركيز من 405.5 إلى 407.8، هذا يدل على:',o:["انخفاض التلوث","تزايد التلوث والمخاطر","ثبات الوضع","لا علاقة بالبيئة"],c:1,e:"ارتفاع الرقم بين عامين = تزايد المخاطر البيئية.",w:["الرقم ارتفع","","الرقم تغيّر","الموضوع بيئي"]},
+{q:'أول خطوة عند قراءة أي رسم بياني:',o:["مقارنة الأعمدة","قراءة العنوان والمفتاح","اختيار البديل","حساب الفرق"],c:1,e:"نبدأ دائمًا بالعنوان والمفتاح لفهم الرسم.",w:["","تأتي لاحقًا","قبل الفهم لا","بعد القراءة"]}
+]},
+
+{title:"قراءة الخرائط (الجهات)",icon:"🧭",teach:`<div class="tc"><h3>🧠 تعلّم: الجهات الأصلية والفرعية</h3>
+<div class="rule">الأصلية: الشمال ⬆️ أعلى، الجنوب ⬇️ أسفل، الشرق ➡️ يمين، الغرب ⬅️ يسار.</div>
+<div class="rule">الفرعية بينها: شمال شرقي، شمال غربي، جنوب شرقي، جنوب غربي.</div>
+<div class="compass"><span class="n">شمال</span><span class="s">جنوب</span><span class="e">شرق</span><span class="w">غرب</span><span class="ne">ش.شرقي</span><span class="nw">ش.غربي</span><span class="se">ج.شرقي</span><span class="sw">ج.غربي</span><div class="cc">الجهات<br>الأصلية والفرعية</div></div></div>`,
+q:[
+{q:'الجهة الواقعة أعلى الخريطة:',o:["الجنوب","الشمال","الشرق","الغرب"],c:1,e:"الشمال دائمًا أعلى الخريطة.",w:["أسفل","","يمين","يسار"]},
+{q:'تقع قارة أوروبا بالنسبة لقارة أفريقيا جهة:',o:["الجنوب","الشمال","الشرق","الغرب"],c:1,e:"تحاذي أفريقيا أوروبا من جهة الشمال.",w:["الجنوب أسفل","","الشرق يمين","الغرب يسار"]}
+]},
+
+{title:"خطوط الطول ودوائر العرض",icon:"🌍",teach:`<div class="tc"><h3>🧠 تعلّم: الخطوط الرئيسية</h3>
+<div class="rule"><b>خط الاستواء:</b> أهم دائرة عرض رئيسية، يقسم الأرض نصفين.</div>
+<div class="rule"><b>خط جرينتش:</b> أهم خط طول رئيسي.</div>
+<div class="rule"><b>مدار السرطان</b> (شمال خط الاستواء) و<b>مدار الجدي</b> (جنوبه) دائرتا عرض فرعيتان.</div></div>`,
+q:[
+{q:'أهم دائرة عرض رئيسية تقسم الأرض نصفين:',o:["مدار السرطان","خط الاستواء","خط جرينتش","مدار الجدي"],c:1,e:"خط الاستواء أهم دائرة عرض رئيسية.",w:["فرعية","","جرينتش خط طول","فرعية"]},
+{q:'خط الطول الرئيسي الذي تُقاس منه خطوط الطول:',o:["خط الاستواء","مدار السرطان","خط جرينتش","مدار الجدي"],c:2,e:"خط جرينتش هو خط الطول الرئيسي.",w:["دائرة عرض","مدار عرض","","مدار عرض"]}
+]},
+
+{title:"الخط الزمني",icon:"📅",teach:`<div class="tc"><h3>🧠 تعلّم</h3>
+<div class="rule">الخط الزمني يتكوّن من <b>زمن + حدث</b>، ويُرتّب من الأقدم إلى الأحدث.</div>
+<div class="rule">ميّز بين <b>ترتيب الأحداث</b> و<b>حساب المدة</b> (طرح السنوات).</div>
+<div class="ex">مثال: اجتماع السمحة 1968 — قيام الاتحاد 1971.</div></div>`,
+q:[
+{q:'عدد السنوات بين قيام الاتحاد (1971) ومئوية الإمارات (2071):',o:["50","60","100","71"],c:2,e:"2071 − 1971 = 100 سنة.",w:["خطأ","خطأ","","خطأ"]},
+{q:'رتّب: (أ)بداية التعليم 1948 (ب)الميلاد 1939 (ج)تولّي الحكم 1972 — الصحيح:',o:["أ ب ج","ب أ ج","ج ب أ","ب ج أ"],c:1,e:"من الأقدم: 1939 ثم 1948 ثم 1972.",w:["الميلاد أولًا","","معكوس","خطأ"]}
+]},
+
+{title:"الترتيب التصاعدي والتنازلي",icon:"🪜",teach:`<div class="tc"><h3>🧠 تعلّم</h3>
+<div class="rule"><b>التصاعدي:</b> من الأصغر ⬆️ إلى الأكبر (مثل صعود الدرج).</div>
+<div class="rule"><b>التنازلي:</b> من الأكبر ⬇️ إلى الأصغر (مثل نزول الدرج).</div>
+<div class="ex">إنتاج 2035: الفحم 100، النفط 95، الغاز 87، النووية 17.</div></div>`,
+q:[
+{q:'الترتيب التصاعدي لمصادر الطاقة 2035 (الأصغر→الأكبر):',o:["الفحم، النفط، الغاز، النووية","النووية، الغاز، النفط، الفحم","النفط، الفحم، النووية، الغاز","الغاز، النووية، الفحم، النفط"],c:1,e:"تصاعدي: 17(نووية)→87(غاز)→95(نفط)→100(فحم).",w:["هذا تنازلي","","خطأ","خطأ"]},
+{q:'الترتيب التنازلي يعني البدء بـ:',o:["الأصغر","الأكبر","الأوسط","عشوائي"],c:1,e:"التنازلي يبدأ بالأكبر وينتهي بالأصغر.",w:["هذا تصاعدي","","لا","لا"]}
+]},
+
+{title:"حل المشكلات",icon:"🔍",teach:`<div class="tc"><h3>🧠 تعلّم: خطوات حل المشكلة</h3>
+<div class="rule">1) اقرأ وتمعّن 2) حدّد المشكلة الرئيسة 3) افهم الأسباب 4) توقّع النتائج 5) اقترح حلولًا تحدّ من المشكلة أو تمنع وقوعها.</div></div>`,
+q:[
+{q:'أنسب حل وقائي مستدام لمشكلة نقص المياه:',o:["الاستيراد فقط","الترشيد وإعادة التدوير","تجاهل المشكلة","زيادة الاستهلاك"],c:1,e:"يعالج جذر المشكلة بشكل مستدام.",w:["حل مؤقت","","يفاقمها","يزيدها"]},
+{q:'أول خطوة عند مواجهة أي مشكلة:',o:["اقتراح الحلول مباشرة","تحديد المشكلة وأسبابها","توقّع النتائج","تجاهل البيانات"],c:1,e:"لا حل قبل تحديد المشكلة وفهم أسبابها.",w:["لاحقًا","","بعد الأسباب","ضرورية"]}
+]},
+
+{title:"المقارنة وأوجه الشبه والاختلاف",icon:"⚖️",teach:`<div class="tc"><h3>🧠 تعلّم</h3>
+<div class="rule"><b>المقارنة:</b> بين أمرين لإيجاد أوجه الشبه والاختلاف (مثل الصيف والشتاء).</div>
+<div class="ex">شبه: كلاهما يُنتج الكهرباء. اختلاف: المتجددة نظيفة لا تنضب، التقليدية ناضبة وملوّثة.</div></div>`,
+q:[
+{q:'من أوجه الاختلاف أنّ الطاقة المتجددة:',o:["ناضبة وملوّثة","متجددة وصديقة للبيئة","من النفط","غير صالحة"],c:1,e:"لا تنضب وصديقة للبيئة عكس التقليدية.",w:["صفة التقليدية","","النفط تقليدي","صالحة"]},
+{q:'من أوجه الشبه بين التقليدية والمتجددة أن كليهما:',o:["يلوّث بنفس الدرجة","يُنتج الطاقة الكهربائية","من النفط","لا ينضب"],c:1,e:"كلاهما يُستخدم لإنتاج الكهرباء = وجه شبه.",w:["وجه اختلاف","","تقليدي فقط","صفة المتجددة"]}
+]},
+
+{title:"الربط والتحليل والتعليل",icon:"🔗",teach:`<div class="tc"><h3>🧠 تعلّم</h3>
+<div class="rule"><b>الربط:</b> إيجاد العلاقة بين الأحداث (مثل ارتفاع أسعار النفط مع زيادة الطلب عليه).</div>
+<div class="rule"><b>التحليل:</b> تحليل البيانات واستخلاص المعاني.</div>
+<div class="rule"><b>التعليل:</b> تقديم الأدلة والتفسيرات لحدث (مثل: لماذا تحدث البراكين؟).</div></div>`,
+q:[
+{q:'«ارتفاع أسعار النفط مع زيادة الطلب عليه» مثال على مهارة:',o:["المقارنة","الربط","التعليل","الترتيب"],c:1,e:"إيجاد علاقة بين حدثين = مهارة الربط.",w:["بين أمرين مختلفين","","تفسير حدث","ترتيب زمني"]},
+{q:'السؤال «لماذا تحدث البراكين؟» يقيس مهارة:',o:["المقارنة","التعليل","الترتيب","المقارنة الزمنية"],c:1,e:"تقديم تفسير وأدلة لحدث = تعليل.",w:["بين أمرين","","ترتيب","زمن"]}
+]},
+
+{title:"الزمن الجيولوجي والأدلة",icon:"⏳",teach:`<div class="tc"><h3>🧠 تعلّم</h3>
+<div class="rule"><b>الزمن الجيولوجي:</b> دهور ← حقب ← عصور ← عهود (من الأكبر إلى الأصغر).</div>
+<div class="rule"><b>الأدلة:</b> الأساسي (المباني) — الثانوي (ما كُتب عن الحدث) — الأحفوري (بقايا الكائنات الحية) — التضاريسي (مثل جبل حفيت).</div></div>`,
+q:[
+{q:'الترتيب الصحيح لتقسيمات الزمن الجيولوجي (الأكبر→الأصغر):',o:["عهود، عصور، حقب، دهور","دهور، حقب، عصور، عهود","حقب، دهور، عصور، عهود","عصور، عهود، دهور، حقب"],c:1,e:"دهور ثم حقب ثم عصور ثم عهود.",w:["معكوس","","خطأ","خطأ"]},
+{q:'بقايا الكائنات الحية المتحجّرة دليل:',o:["أساسي","أحفوري","ثانوي","تضاريسي"],c:1,e:"بقايا الكائنات = دليل أحفوري.",w:["الأساسي المباني","","الثانوي ما كُتب","التضاريسي كالجبال"]},
+{q:'ما كُتب في الكتب عن حدث تاريخي دليل:',o:["أساسي","تضاريسي","ثانوي","أحفوري"],c:2,e:"ما كُتب عن الحدث = دليل ثانوي.",w:["المباني","الجبال","","بقايا الكائنات"]}
+]},
+
+{title:"السِّنع الإماراتي وتقييم المصادر",icon:"🇦🇪",teach:`<div class="tc"><h3>🧠 تعلّم</h3>
+<div class="rule"><b>السِّنع:</b> نظام القيم الاجتماعية الإماراتية الأصيلة المبني على الاحترام والكرم والتواضع.</div>
+<div class="rule"><b>تقييم المصادر:</b> الموثوق حكومي/علمي/دولي، حديث، فيه أرقام دقيقة، خالٍ من الترويج.</div></div>`,
+q:[
+{q:'يُبنى السِّنع الإماراتي على قيم:',o:["الاحترام والكرم والتواضع","المنافسة فقط","الربح المادي","العزلة"],c:0,e:"السِّنع قائم على الاحترام والكرم والتواضع.",w:["","ليست أساسه","ليس ماديًّا","عكس التواصل"]},
+{q:'للتحقق من إحصائية رسمية، أكثر المصادر موثوقية:',o:["منشور شخصي","تقرير حكومي/دولي مختص","إعلان شركة","مدونة مجهولة"],c:1,e:"الجهة الحكومية/الدولية المختصة الأعلى موثوقية.",w:["غير موثوق","","فيه ترويج","مجهول"]}
+]}
+];
+
+let mi=0,qi=0,score=0,answered=false,maxScore=0;
+M.forEach(m=>maxScore+=m.q.length);
+
+(function(){let h='';M.forEach((m,i)=>h+=`<div>${i+1}️⃣ ${m.icon} ${m.title}</div>`);document.getElementById('maplist').innerHTML=h;})();
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');upd();window.scrollTo(0,0);}
+function upd(){const e=document.getElementById('sc');if(e)e.textContent=score;}
+function dots(){let h='';M.forEach((m,i)=>{let c='dot';if(i<mi)c+=' done';if(i===mi)c+=' cur';h+=`<div class="${c}" title="${m.title}">${i+1}</div>`;});document.getElementById('dots').innerHTML=h;}
+function start(i){mi=i;qi=0;answered=false;show('s-m');dots();render(true);}
+function render(t){const m=M[mi];document.getElementById('ml').textContent=`المحطة ${mi+1} من ${M.length}`;const c=document.getElementById('mc');
+let tbl='';if(m.table){tbl=`<table class="tbl"><thead><tr>${m.table.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${m.table.r.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
+let rd=m.read?`<div class="read">📖 ${m.read}</div>`:'';
+if(t){c.innerHTML=`<div class="mh"><div class="mn">${m.icon} المحطة ${mi+1}</div><div class="mt">${m.title}</div></div>${m.teach}<div style="text-align:center"><button class="btn bs" onclick="render(false)">▶️ ابدأ التطبيق</button></div>`;return;}
+const q=m.q[qi];const L=['أ','ب','ج','د'];
+c.innerHTML=`<div class="mh"><div class="mn">${m.icon} ${m.title} — سؤال ${qi+1}/${m.q.length}</div><div class="mt">📝 طبّق ما تعلّمت</div></div><div class="pb"><div class="pf" style="width:${(mi/M.length*100)+(qi/m.q.length/M.length*100)}%"></div></div>${rd}${tbl}<div class="qt">❓ ${q.q}</div><div class="og">${q.o.map((o,i)=>`<button class="ob" id="o${i}" onclick="ck(${i})"><span class="ol">${L[i]}</span>${o}</button>`).join('')}</div><div class="rb" id="rb"></div><div style="text-align:center;margin-top:11px" id="nx"></div>`;answered=false;}
+function ck(s){if(answered)return;answered=true;const m=M[mi],q=m.q[qi],ok=s===q.c;
+q.o.forEach((_,i)=>{const b=document.getElementById('o'+i);b.disabled=true;if(i===q.c)b.classList.add('ok');else if(i===s)b.classList.add('no');});
+if(ok)score++;upd();const rb=document.getElementById('rb');rb.style.display='block';
+if(ok){rb.className='rb cok';rb.innerHTML=`<div class="rt">✅ إجابة صحيحة! +1</div><div class="re"><b>الشرح:</b> ${q.e}</div>`;}
+else{const we=q.w?q.w[s]:'';rb.className='rb cno';rb.innerHTML=`<div class="rt">❌ غير صحيحة</div><div class="re">${we?`<b>سبب الخطأ:</b> ${we}<br><br>`:''}<b>الصحيحة:</b> ${q.o[q.c]}<br><b>الشرح:</b> ${q.e}</div>`;}
+const nx=document.getElementById('nx');const lq=qi===m.q.length-1,lm=mi===M.length-1;
+if(!lq)nx.innerHTML=`<button class="btn bp" onclick="qi++;render(false)">السؤال التالي ➡️</button>`;
+else if(!lm)nx.innerHTML=`<button class="btn bs" onclick="start(${mi+1})">المحطة التالية ➡️</button>`;
+else nx.innerHTML=`<button class="btn bg" onclick="fin()">عرض النتيجة 🏆</button>`;}
+function fin(){show('s-f');document.getElementById('fnum').textContent=score;document.getElementById('fmax').textContent=`من ${maxScore}`;const p=score/maxScore*100,c=document.getElementById('fcir'),m=document.getElementById('fmsg');
+if(p>=80){c.style.background='linear-gradient(135deg,#2ecc71,#27ae60)';m.textContent='🌟 ممتاز! أتقنت جميع المهارات';}
+else if(p>=60){c.style.background='linear-gradient(135deg,#f39c12,#e67e22)';m.textContent='👍 جيد! راجع المحطات التي أخطأت فيها';}
+else{c.style.background='linear-gradient(135deg,#e74c3c,#c0392b)';m.textContent='💪 أعد الرحلة لترسيخ المهارات';}}
+</script>
+</body>
+</html>
